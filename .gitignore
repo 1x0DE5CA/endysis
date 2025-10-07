@@ -1,0 +1,5 @@
+# Exclude build directory
+build/**
+
+# Exclude CMake cache directory
+.cache/**
