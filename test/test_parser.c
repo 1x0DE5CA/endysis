@@ -26,6 +26,13 @@ void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1(void)
     const char* input_string = "gpio A 1 high";
     command_t actual = parse_input(input_string);
     TEST_ASSERT_EQUAL(1, actual.gpio.pin_number);
+}
+
+void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsStateHigh(void)
+{
+    const char* input_string = "gpio A 1 high";
+    command_t actual = parse_input(input_string);
+    TEST_ASSERT_EQUAL(STATE_HIGH, actual.gpio.state);
 }    
 
 int main(void)
@@ -33,6 +40,7 @@ int main(void)
     UNITY_BEGIN();
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPortA);
-    RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1);    
+    RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1);
+    RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsStateHigh);    
     return UNITY_END();
 }

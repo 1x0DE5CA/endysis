@@ -17,6 +17,8 @@ command_t parse_input(const char* input_string)
             command.gpio.port_name = PORT_A;
         } else if (isdigit(*token)) {
             command.gpio.pin_number = atoi(token);
+        } else if (strcmp(token, "high") == 0) {
+            command.gpio.state = STATE_HIGH;
         }
         token = strtok(NULL, " ");
     }
