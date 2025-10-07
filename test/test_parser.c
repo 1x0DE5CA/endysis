@@ -13,9 +13,17 @@ void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO(vo
     TEST_ASSERT_EQUAL(COMMAND_GPIO, actual.type);
 }
 
+void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPortA(void)
+{
+    const char* input_string = "gpio A 1 high";
+    command_t actual = parse_input(input_string);
+    TEST_ASSERT_EQUAL(PORT_A, actual.gpio.port_name);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO);
+    RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPortA);
     return UNITY_END();
 }
