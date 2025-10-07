@@ -40,7 +40,14 @@ void test_parse_input_CommandGPIO_ReturnsCommandTypeErrorTooFewArguments(void)
     const char* input_string = "gpio";
     command_t actual = parse_input(input_string);
     TEST_ASSERT_EQUAL(COMMAND_ERROR_TOO_FEW_ARGUMENTS, actual.type);
-}    
+}
+
+void test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument(void)
+{
+    const char* input_string = "gpio Q 1 high";
+    command_t actual = parse_input(input_string);
+    TEST_ASSERT_EQUAL(COMMAND_ERROR_INVALID_ARGUMENT, actual.type);
+}
 
 int main(void)
 {
@@ -50,5 +57,6 @@ int main(void)
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsStateHigh);
     RUN_TEST(test_parse_input_CommandGPIO_ReturnsCommandTypeErrorTooFewArguments);
+    RUN_TEST(test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
     return UNITY_END();
 }

@@ -5,8 +5,10 @@
 #define NUM_COMMANDS 1
 
 typedef enum {
-    COMMAND_ERROR_TOO_FEW_ARGUMENTS,
     COMMAND_GPIO,
+    // Errors
+    COMMAND_ERROR_TOO_FEW_ARGUMENTS,
+    COMMAND_ERROR_INVALID_ARGUMENT,
 } command_type_t;
 
 typedef enum {
@@ -20,7 +22,7 @@ typedef enum {
 typedef enum {
     ARG_PORT,
     ARG_PIN,
-    ARG_STATE,  
+    ARG_STATE,
 } command_arg_t;
 
 typedef struct {

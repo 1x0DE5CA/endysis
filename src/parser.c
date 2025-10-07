@@ -26,6 +26,10 @@ command_t parse_input(const char* input_string)
                     case ARG_PORT:
                         if (strcmp(token, "A") == 0)
                             command.gpio.port_name = PORT_A;
+                        else {
+                            command.type = COMMAND_ERROR_INVALID_ARGUMENT;
+                            return command;
+                        }
                         break;
                     case ARG_PIN:
                         if (isdigit(*token))
