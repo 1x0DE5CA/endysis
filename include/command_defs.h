@@ -10,6 +10,7 @@ typedef enum {
 
 typedef struct {
     port_name_t port_name;
+    int pin_number;
 } gpio_command_t;
 
 typedef struct {

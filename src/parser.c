@@ -1,6 +1,8 @@
 #include "parser.h"
 
 #include <string.h>
+#include <stdlib.h>
+#include <ctype.h>
 
 command_t parse_input(const char* input_string)
 {
@@ -13,6 +15,8 @@ command_t parse_input(const char* input_string)
             command.type = COMMAND_GPIO;
         } else if (strcmp(token, "A") == 0) {
             command.gpio.port_name = PORT_A;
+        } else if (isdigit(*token)) {
+            command.gpio.pin_number = atoi(token);
         }
         token = strtok(NULL, " ");
     }

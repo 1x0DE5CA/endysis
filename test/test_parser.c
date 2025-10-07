@@ -1,4 +1,5 @@
 #include "parser.h"
+#include "unity_internals.h"
 
 #include <unity.h>
 
@@ -20,10 +21,18 @@ void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPortA(void)
     TEST_ASSERT_EQUAL(PORT_A, actual.gpio.port_name);
 }
 
+void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1(void)
+{
+    const char* input_string = "gpio A 1 high";
+    command_t actual = parse_input(input_string);
+    TEST_ASSERT_EQUAL(1, actual.gpio.pin_number);
+}    
+
 int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPortA);
+    RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1);    
     return UNITY_END();
 }
