@@ -13,6 +13,8 @@ typedef enum {
 
 typedef enum {
     PORT_A,
+    // Errors
+    PORT_ERROR_NO_SUCH_PORT,
 } port_name_t;
 
 typedef enum {
@@ -44,3 +46,8 @@ typedef struct {
     int num_args;
     command_arg_t command_args[MAX_COMMAND_ARGS];
 } command_rule_t;
+
+typedef struct {
+    const char *str;
+    port_name_t val;  
+} port_map_t;

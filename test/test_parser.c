@@ -49,14 +49,24 @@ void test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorIn
     TEST_ASSERT_EQUAL(COMMAND_ERROR_INVALID_ARGUMENT, actual.type);
 }
 
+void test_parse_port_TokenA_ReturnsPortA(void)
+{
+    const char* token = "A";
+    port_name_t actual = parse_port(token);
+    TEST_ASSERT_EQUAL(PORT_A, actual);
+}    
+
 int main(void)
 {
     UNITY_BEGIN();
+    // parse_input tests
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPortA);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsStateHigh);
     RUN_TEST(test_parse_input_CommandGPIO_ReturnsCommandTypeErrorTooFewArguments);
     RUN_TEST(test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
+    // parse_port tests
+    RUN_TEST(test_parse_port_TokenA_ReturnsPortA);
     return UNITY_END();
 }

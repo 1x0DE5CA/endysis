@@ -9,4 +9,9 @@ static const command_rule_t command_rules[NUM_COMMANDS] = {
      .command_args = {ARG_PORT, ARG_PIN, ARG_STATE}},
 };
 
+static const port_map_t port_map_table[] = {
+    {"A", PORT_A},
+};
+
 command_t parse_input(const char*);
+port_name_t parse_port(const char*);

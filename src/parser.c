@@ -4,7 +4,18 @@
 #include <string.h>
 #include <stdlib.h>
 #include <ctype.h>
-#include <stdio.h>
+
+#define ARRAY_SIZE(array) \
+    (sizeof(array) / sizeof(array[0]))
+
+port_name_t parse_port(const char* token)
+{
+    for (size_t i = 0; i < ARRAY_SIZE(port_map_table); i++) {
+        if (strcmp(token, port_map_table[i].str) == 0)
+            return port_map_table[i].val;
+    }
+    return PORT_ERROR_NO_SUCH_PORT;
+}
 
 command_t parse_input(const char* input_string)
 {
@@ -23,12 +34,11 @@ command_t parse_input(const char* input_string)
                     return command;
                 }
                 switch (command_rule.command_args[j]) {
-                    case ARG_PORT:
-                        if (strcmp(token, "A") == 0)
-                            command.gpio.port_name = PORT_A;
-                        else {
+                    case ARG_PORT :
+                        command.gpio.port_name = parse_port(token);
+                        if (command.gpio.port_name == PORT_ERROR_NO_SUCH_PORT) {
                             command.type = COMMAND_ERROR_INVALID_ARGUMENT;
-                            return command;
+                            return command;                            
                         }
                         break;
                     case ARG_PIN:
