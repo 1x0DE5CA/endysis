@@ -1,3 +1,4 @@
+#include "command_defs.h"
 #include "parser.h"
 #include "unity_internals.h"
 
@@ -6,6 +7,10 @@
 void setUp(void) {}
 
 void tearDown(void) {}
+
+/*****************************************
+ *           PARSE_INPUT TESTS
+ ****************************************/
 
 void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO(void)
 {
@@ -49,12 +54,27 @@ void test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorIn
     TEST_ASSERT_EQUAL(COMMAND_ERROR_INVALID_ARGUMENT, actual.type);
 }
 
+/*****************************************
+ *           PARSE_PORT TESTS
+ ****************************************/
+
 void test_parse_port_TokenA_ReturnsPortA(void)
 {
     const char* token = "A";
     port_name_t actual = parse_port(token);
     TEST_ASSERT_EQUAL(PORT_A, actual);
-}    
+}
+
+void test_parse_port_TokenQ_ReturnsErrorNoSuchPort(void)
+{
+    const char* token = "Q";
+    port_name_t actual = parse_port(token);
+    TEST_ASSERT_EQUAL(PORT_ERROR_NO_SUCH_PORT, actual);
+}
+
+/*****************************************
+ *               MAIN
+ ****************************************/
 
 int main(void)
 {
@@ -68,5 +88,6 @@ int main(void)
     RUN_TEST(test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
     // parse_port tests
     RUN_TEST(test_parse_port_TokenA_ReturnsPortA);
+    RUN_TEST(test_parse_port_TokenQ_ReturnsErrorNoSuchPort);
     return UNITY_END();
 }
