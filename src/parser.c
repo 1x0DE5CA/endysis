@@ -30,6 +30,10 @@ void parse_command_gpio_args(command_t* command, const char* command_tokens[])
         command->gpio.state = STATE_HIGH;
     else if (strcmp(command_tokens[2], "low") == 0)
         command->gpio.state = STATE_LOW;
+    else {
+        command->type = COMMAND_ERROR_INVALID_ARGUMENT;
+        return;
+    }
 }
 
 command_t parse_input(const char* input_string)
