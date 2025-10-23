@@ -8,6 +8,7 @@ typedef enum {
     COMMAND_GPIO,
     // Errors
     COMMAND_ERROR_TOO_FEW_ARGUMENTS,
+    COMMAND_ERROR_TOO_MANY_ARGUMENTS,
     COMMAND_ERROR_INVALID_ARGUMENT,
 } command_type_t;
 

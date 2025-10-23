@@ -1,6 +1,4 @@
-#include "command_defs.h"
 #include "parser.h"
-#include "unity_internals.h"
 
 #include <unity.h>
 
@@ -9,7 +7,7 @@ void setUp(void) {}
 void tearDown(void) {}
 
 /*****************************************
- *           PARSE_INPUT TESTS
+ *           PARSE_INPUT TESTS           *
  ****************************************/
 
 void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO(void)
@@ -47,6 +45,13 @@ void test_parse_input_CommandGPIO_ReturnsCommandTypeErrorTooFewArguments(void)
     TEST_ASSERT_EQUAL(COMMAND_ERROR_TOO_FEW_ARGUMENTS, actual.type);
 }
 
+void test_parse_input_CommandGPIO_PortA_PortB_Pin1_Pin2_StateHigh_ReturnsCommandTypeErrorTooManyArguments(void)
+{
+    const char* input_string = "gpio A B 1 2 high";
+    command_t actual = parse_input(input_string);
+    TEST_ASSERT_EQUAL(COMMAND_ERROR_TOO_MANY_ARGUMENTS, actual.type);
+}
+
 void test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument(void)
 {
     const char* input_string = "gpio Q 1 high";
@@ -55,7 +60,7 @@ void test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorIn
 }
 
 /*****************************************
- *           PARSE_PORT TESTS
+ *           PARSE_PORT TESTS            *
  ****************************************/
 
 void test_parse_port_TokenA_ReturnsPortA(void)
@@ -73,7 +78,7 @@ void test_parse_port_TokenQ_ReturnsErrorNoSuchPort(void)
 }
 
 /*****************************************
- *               MAIN
+ *               MAIN                    *
  ****************************************/
 
 int main(void)
@@ -85,6 +90,7 @@ int main(void)
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsPin1);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsStateHigh);
     RUN_TEST(test_parse_input_CommandGPIO_ReturnsCommandTypeErrorTooFewArguments);
+    RUN_TEST(test_parse_input_CommandGPIO_PortA_PortB_Pin1_Pin2_StateHigh_ReturnsCommandTypeErrorTooManyArguments);
     RUN_TEST(test_parse_input_CommandGPIO_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
     // parse_port tests
     RUN_TEST(test_parse_port_TokenA_ReturnsPortA);

@@ -20,37 +20,46 @@ port_name_t parse_port(const char* token)
 command_t parse_input(const char* input_string)
 {
     command_t command;
-    char command_str[MAX_COMMAND_LENGTH];
+    command_rule_t command_rule;
+    char command_str[MAX_COMMAND_LENGTH];    
     strcpy(command_str, input_string);
     char* token = strtok(command_str, " ");
     for (int i = 0; i < NUM_COMMANDS; i++) {
         if (strcmp(token, command_rules[i].name) == 0) {
             command.type = command_rules[i].type;
-            command_rule_t command_rule = command_rules[i];
-            for (int j = 0; j < command_rule.num_args; j++) {
-                token = strtok(NULL, " ");
-                if (!token) {
-                    command.type = COMMAND_ERROR_TOO_FEW_ARGUMENTS;
+            command_rule = command_rules[i];
+        }
+    }
+    char* command_tokens[MAX_COMMAND_ARGS];
+    int num_tokens = 0;
+    token = strtok(NULL, " ");
+    for (; token; num_tokens++) {
+        command_tokens[num_tokens] = token;
+        token = strtok(NULL, " ");        
+    }
+    if (num_tokens != command_rule.num_args) {          
+        command.type = num_tokens > command_rule.num_args
+                           ? COMMAND_ERROR_TOO_MANY_ARGUMENTS
+                           : COMMAND_ERROR_TOO_FEW_ARGUMENTS;
+        return command;
+    }
+    for (int i = 0; i < num_tokens; i++) {
+        switch (command_rule.command_args[i]) {
+            case ARG_PORT:
+                command.gpio.port_name = parse_port(command_tokens[i]);
+                if (command.gpio.port_name == PORT_ERROR_NO_SUCH_PORT) {
+                    command.type = COMMAND_ERROR_INVALID_ARGUMENT;
                     return command;
                 }
-                switch (command_rule.command_args[j]) {
-                    case ARG_PORT :
-                        command.gpio.port_name = parse_port(token);
-                        if (command.gpio.port_name == PORT_ERROR_NO_SUCH_PORT) {
-                            command.type = COMMAND_ERROR_INVALID_ARGUMENT;
-                            return command;                            
-                        }
-                        break;
-                    case ARG_PIN:
-                        if (isdigit(*token))
-                          command.gpio.pin_number = strtol(token, NULL, 10);
-                        break;
-                    case ARG_STATE :
-                        if (strcmp(token, "high") == 0)
-                          command.gpio.state = STATE_HIGH;
-                        break;                        
-                }
-            }
+                break;
+            case ARG_PIN:
+                if (isdigit(*command_tokens[i]))
+                    command.gpio.pin_number = strtol(command_tokens[i], NULL, 10);
+                break;
+            case ARG_STATE:
+                if (strcmp(command_tokens[i], "high") == 0)
+                  command.gpio.state = STATE_HIGH;
+                break;
         }
     }
     return command;
