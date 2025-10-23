@@ -7,8 +7,8 @@ void setUp(void) {}
 void tearDown(void) {}
 
 /*****************************************
- *           PARSE_INPUT TESTS           *
- ****************************************/
+*           PARSE_INPUT TESTS            *
+*****************************************/
 
 void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO(void)
 {
@@ -39,8 +39,8 @@ void test_parse_input_CommandGPIO_PortA_PortB_Pin1_Pin2_StateHigh_ReturnsCommand
 }
 
 /*****************************************
- *     PARSE_COMMAND_GPIO_ARGS TESTS     *
- ****************************************/
+*     PARSE_COMMAND_GPIO_ARGS TESTS      *
+*****************************************/
 
 void test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPortA(void)
 {
@@ -66,6 +66,14 @@ void test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsStateHigh(void)
     TEST_ASSERT_EQUAL(STATE_HIGH, command.gpio.state);
 }
 
+void test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow(void)
+{
+    const char* command_tokens[] = {"A", "1", "low"};
+    command_t command = {0};
+    parse_command_gpio_args(&command, command_tokens);
+    TEST_ASSERT_EQUAL(STATE_LOW, command.gpio.state);
+}
+
 void test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument(void)
 {
     const char* command_tokens[] = {"Q", "1", "high"};
@@ -75,8 +83,8 @@ void test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorIn
 }
 
 /*****************************************
- *           PARSE_PORT TESTS            *
- ****************************************/
+*           PARSE_PORT TESTS             *
+*****************************************/
 
 void test_parse_port_TokenA_ReturnsPortA(void)
 {
@@ -93,8 +101,8 @@ void test_parse_port_TokenQ_ReturnsErrorNoSuchPort(void)
 }
 
 /*****************************************
- *               MAIN                    *
- ****************************************/
+*               MAIN                     *
+*****************************************/
 
 int main(void)
 {
@@ -107,6 +115,7 @@ int main(void)
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPortA);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPin1);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsStateHigh);
+    RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow);
     RUN_TEST(test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
     // parse_port tests
     RUN_TEST(test_parse_port_TokenA_ReturnsPortA);

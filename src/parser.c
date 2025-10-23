@@ -28,6 +28,8 @@ void parse_command_gpio_args(command_t* command, const char* command_tokens[])
 
     if (strcmp(command_tokens[2], "high") == 0)
         command->gpio.state = STATE_HIGH;
+    else if (strcmp(command_tokens[2], "low") == 0)
+        command->gpio.state = STATE_LOW;
 }
 
 command_t parse_input(const char* input_string)

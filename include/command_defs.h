@@ -21,6 +21,7 @@ typedef enum {
 
 typedef enum {
     STATE_HIGH,
+    STATE_LOW
 } state_t;
 
 typedef struct {
@@ -39,13 +40,13 @@ typedef struct {
 typedef void(* command_args_parse_handler_t)(command_t*, const char*[]);
 
 typedef struct {
-    const char *name;
+    const char* name;
     command_type_t type;
     int num_args;
     command_args_parse_handler_t arg_parse_handler;
 } command_rule_t;
 
 typedef struct {
-    const char *str;
+    const char* str;
     port_name_t val;  
 } port_map_t;
