@@ -38,6 +38,13 @@ void test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsStateHigh(void)
     TEST_ASSERT_EQUAL(STATE_HIGH, actual.gpio.state);
 }
 
+void test_parse_input_CommandDEADBEEF_ReturnsCommandTypeErrorCommandNotFound(void)
+{
+    const char* input_string = "deadbeef";
+    command_t actual = parse_input(input_string);
+    TEST_ASSERT_EQUAL(COMMAND_ERROR_COMMAND_NOT_FOUND, actual.type);
+}
+
 void test_parse_input_CommandGPIO_ReturnsCommandTypeErrorTooFewArguments(void)
 {
     const char* input_string = "gpio";

@@ -41,7 +41,9 @@ command_t parse_input(const char* input_string)
         if (strcmp(token, command_rules[i].name) == 0) {
             command.type = command_rules[i].type;
             command_rule = command_rules[i];
+            break;
         }
+        return (command_t) {.type=COMMAND_ERROR_COMMAND_NOT_FOUND};
     }
     const char* command_tokens[MAX_COMMAND_ARGS];
     int num_tokens = 0;
