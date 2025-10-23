@@ -1,5 +1,4 @@
 #include "parser.h"
-#include "command_defs.h"
 
 #include <string.h>
 #include <stdlib.h>
@@ -17,6 +16,20 @@ port_name_t parse_port(const char* token)
     return PORT_ERROR_NO_SUCH_PORT;
 }
 
+void parse_gpio_args(command_t* command, const char* command_tokens[])
+{
+    command->gpio.port_name = parse_port(command_tokens[0]);
+    if (command->gpio.port_name == PORT_ERROR_NO_SUCH_PORT) {
+        command->type = COMMAND_ERROR_INVALID_ARGUMENT;
+        return;
+    }
+    if (isdigit(*command_tokens[1]))
+        command->gpio.pin_number = strtol(command_tokens[1], NULL, 10);
+
+    if (strcmp(command_tokens[2], "high") == 0)
+        command->gpio.state = STATE_HIGH;
+}
+
 command_t parse_input(const char* input_string)
 {
     command_t command;
@@ -30,7 +43,7 @@ command_t parse_input(const char* input_string)
             command_rule = command_rules[i];
         }
     }
-    char* command_tokens[MAX_COMMAND_ARGS];
+    const char* command_tokens[MAX_COMMAND_ARGS];
     int num_tokens = 0;
     token = strtok(NULL, " ");
     for (; token; num_tokens++) {
@@ -43,24 +56,6 @@ command_t parse_input(const char* input_string)
                            : COMMAND_ERROR_TOO_FEW_ARGUMENTS;
         return command;
     }
-    for (int i = 0; i < num_tokens; i++) {
-        switch (command_rule.command_args[i]) {
-            case ARG_PORT:
-                command.gpio.port_name = parse_port(command_tokens[i]);
-                if (command.gpio.port_name == PORT_ERROR_NO_SUCH_PORT) {
-                    command.type = COMMAND_ERROR_INVALID_ARGUMENT;
-                    return command;
-                }
-                break;
-            case ARG_PIN:
-                if (isdigit(*command_tokens[i]))
-                    command.gpio.pin_number = strtol(command_tokens[i], NULL, 10);
-                break;
-            case ARG_STATE:
-                if (strcmp(command_tokens[i], "high") == 0)
-                  command.gpio.state = STATE_HIGH;
-                break;
-        }
-    }
-    return command;
+    parse_gpio_args(&command, command_tokens);
+   return command;
 }
