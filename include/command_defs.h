@@ -23,12 +23,6 @@ typedef enum {
     STATE_HIGH,
 } state_t;
 
-typedef enum {
-    ARG_PORT,
-    ARG_PIN,
-    ARG_STATE,
-} command_arg_t;
-
 typedef struct {
     port_name_t port_name;
     int pin_number;
@@ -42,11 +36,13 @@ typedef struct {
     };
 } command_t;
 
+typedef void(* command_args_parse_handler_t)(command_t*, const char*[]);
+
 typedef struct {
     const char *name;
     command_type_t type;
     int num_args;
-    command_arg_t command_args[MAX_COMMAND_ARGS];
+    command_args_parse_handler_t arg_parse_handler;
 } command_rule_t;
 
 typedef struct {

@@ -16,7 +16,7 @@ port_name_t parse_port(const char* token)
     return PORT_ERROR_NO_SUCH_PORT;
 }
 
-void parse_gpio_args(command_t* command, const char* command_tokens[])
+void parse_command_gpio_args(command_t* command, const char* command_tokens[])
 {
     command->gpio.port_name = parse_port(command_tokens[0]);
     if (command->gpio.port_name == PORT_ERROR_NO_SUCH_PORT) {
@@ -58,6 +58,6 @@ command_t parse_input(const char* input_string)
                            : COMMAND_ERROR_TOO_FEW_ARGUMENTS;
         return command;
     }
-    parse_gpio_args(&command, command_tokens);
-   return command;
+    command_rule.arg_parse_handler(&command, command_tokens);
+    return command;
 }
