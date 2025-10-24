@@ -5,32 +5,34 @@
 #include <stdint.h>
 #include <stddef.h>
 
-void parse_command_gpio_args(command_t*, const char*[]);
-
-static const command_rule_t command_rules[NUM_COMMANDS] = {
-    {.name = "gpio",
-     .type = COMMAND_GPIO,
-     .num_args = 3,
-     .arg_parse_handler = parse_command_gpio_args,}
-};
-
 typedef struct {
     const char* str;
     int8_t val;
 } token_map_t;
 
-static const token_map_t command_map_table[] = {
+command_t parse_input(const char*);
+void parse_command_gpio_args(command_t*, const char*[]);
+int8_t arg_table_lookup(const token_map_t*, size_t, const char*);
+
+static const command_rule_t command_rules[NUM_COMMANDS] = {
+    {.type = COMMAND_GPIO,
+     .num_args = 3,
+     .args_parse_handler = parse_command_gpio_args,}
+};
+
+static const token_map_t parser_command_name_map[] = {
     {"gpio", (int8_t)COMMAND_GPIO},
 };
 
-static const token_map_t port_map_table[] = {
+static const token_map_t parser_port_name_map[] = {
     {"A", (int8_t)PORT_A},
 };
 
-static const token_map_t state_map_table[] = {
+static const token_map_t parser_pin_number_map[] = {
+    {"1", (int8_t)PIN_1},
+};
+
+static const token_map_t parser_state_map[] = {
     {"high", (int8_t)STATE_HIGH},
     {"low", (int8_t)STATE_LOW}
 };
-
-command_t parse_input(const char*);
-int8_t arg_table_lookup(const token_map_t*, size_t, const char*);

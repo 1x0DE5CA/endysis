@@ -1,5 +1,7 @@
 #pragma once
 
+#include <stdint.h>
+
 #define MAX_COMMAND_LENGTH 128
 #define MAX_COMMAND_ARGS 8
 #define NUM_COMMANDS 1
@@ -18,13 +20,17 @@ typedef enum {
 } port_name_t;
 
 typedef enum {
+    PIN_1,
+} pin_number_t;
+
+typedef enum {
     STATE_HIGH,
     STATE_LOW
 } state_t;
 
 typedef struct {
     port_name_t port_name;
-    int pin_number;
+    pin_number_t pin_number;
     state_t state;
 } gpio_command_t;
 
@@ -38,8 +44,7 @@ typedef struct {
 typedef void(* command_args_parse_handler_t)(command_t*, const char*[]);
 
 typedef struct {
-    const char* name;
     command_type_t type;
-    int num_args;
-    command_args_parse_handler_t arg_parse_handler;
+    uint8_t num_args;
+    command_args_parse_handler_t args_parse_handler;
 } command_rule_t;
