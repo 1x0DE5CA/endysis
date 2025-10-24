@@ -50,12 +50,28 @@ void test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPortA(void)
     TEST_ASSERT_EQUAL(PORT_A, command.gpio.port_name);
 }
 
+void test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument(void)
+{
+    const char* command_tokens[] = {"Q", "1", "high"};
+    command_t command = {0};
+    parse_command_gpio_args(&command, command_tokens);
+    TEST_ASSERT_EQUAL(COMMAND_ERROR_INVALID_ARGUMENT, command.type);
+}
+
 void test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPin1(void)
 {
     const char* command_tokens[] = {"A", "1", "high"};
     command_t command = {0};
     parse_command_gpio_args(&command, command_tokens);
     TEST_ASSERT_EQUAL(PIN_1, command.gpio.pin_number);
+}
+
+void test_parse_command_gpio_args_PortA_Pin666_StateHigh_ReturnsCommandErrorInvalidArgument(void)
+{
+    const char* command_tokens[] = {"A", "666", "high"};
+    command_t command = {0};
+    parse_command_gpio_args(&command, command_tokens);
+    TEST_ASSERT_EQUAL(COMMAND_ERROR_INVALID_ARGUMENT, command.type);
 }
 
 void test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsStateHigh(void)
@@ -77,14 +93,6 @@ void test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow(void)
 void test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvalidArgument(void)
 {
     const char* command_tokens[] = {"A", "1", "dead"};
-    command_t command = {0};
-    parse_command_gpio_args(&command, command_tokens);
-    TEST_ASSERT_EQUAL(COMMAND_ERROR_INVALID_ARGUMENT, command.type);
-}
-
-void test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument(void)
-{
-    const char* command_tokens[] = {"Q", "1", "high"};
     command_t command = {0};
     parse_command_gpio_args(&command, command_tokens);
     TEST_ASSERT_EQUAL(COMMAND_ERROR_INVALID_ARGUMENT, command.type);
@@ -163,11 +171,12 @@ int main(void)
     RUN_TEST(test_parse_input_CommandGPIO_PortA_PortB_Pin1_Pin2_StateHigh_ReturnsCommandTypeErrorTooManyArguments);
     // parse_command_gpio_args
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPortA);
+    RUN_TEST(test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPin1);
+    RUN_TEST(test_parse_command_gpio_args_PortA_Pin666_StateHigh_ReturnsCommandErrorInvalidArgument);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsStateHigh);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvalidArgument);
-    RUN_TEST(test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
     // arg_table_lookpu tests
     RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenA_Returns0);
     RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenZ_Returns_1);
