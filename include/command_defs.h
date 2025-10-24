@@ -15,8 +15,6 @@ typedef enum {
 
 typedef enum {
     PORT_A,
-    // Errors
-    PORT_ERROR_NO_SUCH_PORT,
 } port_name_t;
 
 typedef enum {
@@ -45,8 +43,3 @@ typedef struct {
     int num_args;
     command_args_parse_handler_t arg_parse_handler;
 } command_rule_t;
-
-typedef struct {
-    const char* str;
-    port_name_t val;  
-} port_map_t;

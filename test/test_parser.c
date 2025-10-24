@@ -91,21 +91,23 @@ void test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorIn
 }
 
 /*****************************************
-*           PARSE_PORT TESTS             *
+*         ARG_TABLE_LOOKUP TESTS         *
 *****************************************/
 
-void test_parse_port_TokenA_ReturnsPortA(void)
+void test_arg_table_lookup_TablePortMapTable_TableSize1_TokenA_Returns0(void)
 {
     const char* token = "A";
-    port_name_t actual = parse_port(token);
-    TEST_ASSERT_EQUAL(PORT_A, actual);
+    size_t table_size = sizeof(port_map_table) / sizeof(token_map_t);
+    int8_t actual = arg_table_lookup(port_map_table, table_size, token);
+    TEST_ASSERT_EQUAL(0, actual);
 }
 
-void test_parse_port_TokenQ_ReturnsErrorNoSuchPort(void)
+void test_arg_table_lookup_TablePortMapTable_TableSize1_TokenZ_Returns_1(void)
 {
-    const char* token = "Q";
-    port_name_t actual = parse_port(token);
-    TEST_ASSERT_EQUAL(PORT_ERROR_NO_SUCH_PORT, actual);
+    const char* token = "Z";
+    size_t table_size = sizeof(port_map_table) / sizeof(token_map_t);
+    int8_t actual = arg_table_lookup(port_map_table, table_size, token);
+    TEST_ASSERT_EQUAL(-1, actual);
 }
 
 /*****************************************
@@ -126,8 +128,8 @@ int main(void)
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvalidArgument);
     RUN_TEST(test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
-    // parse_port tests
-    RUN_TEST(test_parse_port_TokenA_ReturnsPortA);
-    RUN_TEST(test_parse_port_TokenQ_ReturnsErrorNoSuchPort);
+    // arg_table_lookpu tests
+    RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenA_Returns0);
+    RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenZ_Returns_1);
     return UNITY_END();
 }
