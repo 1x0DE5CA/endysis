@@ -7,23 +7,31 @@
 #define NUM_COMMANDS 1
 
 typedef enum {
-    COMMAND_GPIO,
+    COMMNAD_NONE,
     // Errors
     COMMAND_ERROR_COMMAND_NOT_FOUND,
     COMMAND_ERROR_TOO_FEW_ARGUMENTS,
     COMMAND_ERROR_TOO_MANY_ARGUMENTS,
     COMMAND_ERROR_INVALID_ARGUMENT,
+    // Commands
+    COMMAND_GPIO,
 } command_type_t;
 
 typedef enum {
+    PORT_NONE,
+    // Ports
     PORT_A,
 } port_name_t;
 
 typedef enum {
+    PIN_NONE,
+    // Ports
     PIN_1,
 } pin_number_t;
 
 typedef enum {
+    STATE_NONE,
+    // Ports
     STATE_HIGH,
     STATE_LOW
 } state_t;

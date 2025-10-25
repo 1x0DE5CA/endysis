@@ -12,7 +12,7 @@ typedef struct {
 
 command_t parse_input(const char*);
 void parse_command_gpio_args(command_t*, const char*[]);
-int8_t arg_table_lookup(const token_map_t*, size_t, const char*);
+uint8_t arg_table_lookup(const token_map_t*, size_t, const char*);
 
 static const command_rule_t command_rules[NUM_COMMANDS] = {
     {.type = COMMAND_GPIO,
@@ -21,18 +21,18 @@ static const command_rule_t command_rules[NUM_COMMANDS] = {
 };
 
 static const token_map_t parser_command_name_map[] = {
-    {"gpio", (int8_t)COMMAND_GPIO},
+    {"gpio", (uint8_t)COMMAND_GPIO},
 };
 
 static const token_map_t parser_port_name_map[] = {
-    {"A", (int8_t)PORT_A},
+    {"A", (uint8_t)PORT_A},
 };
 
 static const token_map_t parser_pin_number_map[] = {
-    {"1", (int8_t)PIN_1},
+    {"1", (uint8_t)PIN_1},
 };
 
 static const token_map_t parser_state_map[] = {
-    {"high", (int8_t)STATE_HIGH},
-    {"low", (int8_t)STATE_LOW}
+    {"high", (uint8_t)STATE_HIGH},
+    {"low", (uint8_t)STATE_LOW}
 };

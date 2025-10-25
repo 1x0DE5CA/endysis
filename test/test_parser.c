@@ -102,60 +102,60 @@ void test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvali
 *         ARG_TABLE_LOOKUP TESTS         *
 *****************************************/
 
-void test_arg_table_lookup_TablePortMapTable_TableSize1_TokenA_Returns0(void)
+void test_arg_table_lookup_TablePortMapTable_TableSize1_TokenA_ReturnsPortA(void)
 {
     const char* token = "A";
     size_t table_size = sizeof(parser_port_name_map) / sizeof(token_map_t);
     int8_t actual = arg_table_lookup(parser_port_name_map, table_size, token);
-    TEST_ASSERT_EQUAL(0, actual);
+    TEST_ASSERT_EQUAL(PORT_A, actual);
 }
 
-void test_arg_table_lookup_TablePortMapTable_TableSize1_TokenZ_Returns_1(void)
+void test_arg_table_lookup_TablePortMapTable_TableSize1_TokenZ_ReturnsPortNone(void)
 {
     const char* token = "Z";
     size_t table_size = sizeof(parser_port_name_map) / sizeof(token_map_t);
     int8_t actual = arg_table_lookup(parser_port_name_map, table_size, token);
-    TEST_ASSERT_EQUAL(-1, actual);
+    TEST_ASSERT_EQUAL(PORT_NONE, actual);
 }
 
-void test_arg_table_lookup_TableStateMapTable_TableSize2_TokenHIGH_Returns0(void)
+void test_arg_table_lookup_TableStateMapTable_TableSize2_TokenHIGH_ReturnsStateHigh(void)
 {
     const char* token = "high";
     size_t table_size = sizeof(parser_state_map) / sizeof(token_map_t);
     int8_t actual = arg_table_lookup(parser_state_map, table_size, token);
-    TEST_ASSERT_EQUAL(0, actual);
+    TEST_ASSERT_EQUAL(STATE_HIGH, actual);
 }
 
-void test_arg_table_lookup_TableStateMapTable_TableSize2_TokenLOW_Returns1(void)
+void test_arg_table_lookup_TableStateMapTable_TableSize2_TokenLOW_ReturnsStateLow(void)
 {
     const char* token = "low";
     size_t table_size = sizeof(parser_state_map) / sizeof(token_map_t);
     int8_t actual = arg_table_lookup(parser_state_map, table_size, token);
-    TEST_ASSERT_EQUAL(1, actual);
+    TEST_ASSERT_EQUAL(STATE_LOW, actual);
 }
 
-void test_arg_table_lookup_TableStateMapTable_TableSize2_TokenDEAD_Returns_1(void)
+void test_arg_table_lookup_TableStateMapTable_TableSize2_TokenDEAD_ReturnsStateNone(void)
 {
     const char* token = "dead";
     size_t table_size = sizeof(parser_state_map) / sizeof(token_map_t);
     int8_t actual = arg_table_lookup(parser_state_map, table_size, token);
-    TEST_ASSERT_EQUAL(-1, actual);
+    TEST_ASSERT_EQUAL(STATE_NONE, actual);
 }
 
-void test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenGPIO_Returns0(void)
+void test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenGPIO_ReturnsCommandGpio(void)
 {
     const char* token = "gpio";
     size_t table_size = sizeof(parser_command_name_map) / sizeof(token_map_t);
     int8_t actual = arg_table_lookup(parser_command_name_map, table_size, token);
-    TEST_ASSERT_EQUAL(0, actual);
+    TEST_ASSERT_EQUAL(COMMAND_GPIO, actual);
 }
 
-void test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenDEADBEEF_Returns_1(void)
+void test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenDEADBEEF_ReturnsCommandNone(void)
 {
     const char* token = "deadbeef";
     size_t table_size = sizeof(parser_command_name_map) / sizeof(token_map_t);
     int8_t actual = arg_table_lookup(parser_command_name_map, table_size, token);
-    TEST_ASSERT_EQUAL(-1, actual);
+    TEST_ASSERT_EQUAL(COMMNAD_NONE, actual);
 }
 
 /*****************************************
@@ -178,12 +178,12 @@ int main(void)
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvalidArgument);
     // arg_table_lookpu tests
-    RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenA_Returns0);
-    RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenZ_Returns_1);
-    RUN_TEST(test_arg_table_lookup_TableStateMapTable_TableSize2_TokenHIGH_Returns0);
-    RUN_TEST(test_arg_table_lookup_TableStateMapTable_TableSize2_TokenLOW_Returns1);
-    RUN_TEST(test_arg_table_lookup_TableStateMapTable_TableSize2_TokenDEAD_Returns_1);
-    RUN_TEST(test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenGPIO_Returns0);
-    RUN_TEST(test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenDEADBEEF_Returns_1);
+    RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenA_ReturnsPortA);
+    RUN_TEST(test_arg_table_lookup_TablePortMapTable_TableSize1_TokenZ_ReturnsPortNone);
+    RUN_TEST(test_arg_table_lookup_TableStateMapTable_TableSize2_TokenHIGH_ReturnsStateHigh);
+    RUN_TEST(test_arg_table_lookup_TableStateMapTable_TableSize2_TokenLOW_ReturnsStateLow);
+    RUN_TEST(test_arg_table_lookup_TableStateMapTable_TableSize2_TokenDEAD_ReturnsStateNone);
+    RUN_TEST(test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenGPIO_ReturnsCommandGpio);
+    RUN_TEST(test_arg_table_lookup_TableCommandMapTable_TableSize1_TokenDEADBEEF_ReturnsCommandNone);
     return UNITY_END();
 }
