@@ -13,6 +13,7 @@ typedef struct {
 command_t parse_input(const char*);
 void parse_command_gpio_args(command_t*, const char*[]);
 uint8_t lookup_arg_map(const token_map_t*, size_t, const char*);
+const command_rule_t* lookup_command_rule(command_type_t);
 
 static const command_rule_t command_rules[NUM_COMMANDS] = {
     {.type = COMMAND_GPIO,

@@ -99,7 +99,7 @@ void test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvali
 }
 
 /*****************************************
-*         lookup_arg_map TESTS         *
+*         LOOKUP_ARG_MAP TESTS           *
 *****************************************/
 
 void test_lookup_arg_map_TablePortMapTable_TableSize1_TokenA_ReturnsPortA(void)
@@ -158,6 +158,18 @@ void test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenDEADBEEF_ReturnsCo
     TEST_ASSERT_EQUAL(COMMNAD_NONE, actual);
 }
 
+
+/*****************************************
+*         LOOKUP_ARG_MAP TESTS           *
+*****************************************/
+
+void test_lookup_command_rule_TypeGpio_ReturnsCommandRuleGpio(void)
+{
+    command_type_t type = COMMAND_GPIO;
+    const command_rule_t* rule = lookup_command_rule(type);
+    TEST_ASSERT_EQUAL(COMMAND_GPIO, rule->type);
+}
+
 /*****************************************
 *               MAIN                     *
 *****************************************/
@@ -177,7 +189,7 @@ int main(void)
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsStateHigh);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvalidArgument);
-    // arg_table_lookpu tests
+    // lookup_arg_map tests
     RUN_TEST(test_lookup_arg_map_TablePortMapTable_TableSize1_TokenA_ReturnsPortA);
     RUN_TEST(test_lookup_arg_map_TablePortMapTable_TableSize1_TokenZ_ReturnsPortNone);
     RUN_TEST(test_lookup_arg_map_TableStateMapTable_TableSize2_TokenHIGH_ReturnsStateHigh);
@@ -185,5 +197,7 @@ int main(void)
     RUN_TEST(test_lookup_arg_map_TableStateMapTable_TableSize2_TokenDEAD_ReturnsStateNone);
     RUN_TEST(test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenGPIO_ReturnsCommandGpio);
     RUN_TEST(test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenDEADBEEF_ReturnsCommandNone);
+    // lookup_command_rule tests
+    RUN_TEST(test_lookup_command_rule_TypeGpio_ReturnsCommandRuleGpio);
     return UNITY_END();
 }
