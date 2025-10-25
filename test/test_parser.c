@@ -170,6 +170,13 @@ void test_lookup_command_rule_TypeGpio_ReturnsCommandRuleGpio(void)
     TEST_ASSERT_EQUAL(COMMAND_GPIO, rule->type);
 }
 
+void test_lookup_command_rule_TypeUnknown_ReturnsNull(void)
+{
+    command_type_t type = (command_type_t) 64;
+    const command_rule_t* rule = lookup_command_rule(type);
+    TEST_ASSERT_NULL(rule);
+}
+
 /*****************************************
 *               MAIN                     *
 *****************************************/
@@ -199,5 +206,6 @@ int main(void)
     RUN_TEST(test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenDEADBEEF_ReturnsCommandNone);
     // lookup_command_rule tests
     RUN_TEST(test_lookup_command_rule_TypeGpio_ReturnsCommandRuleGpio);
+    RUN_TEST(test_lookup_command_rule_TypeUnknown_ReturnsNull);
     return UNITY_END();
 }
