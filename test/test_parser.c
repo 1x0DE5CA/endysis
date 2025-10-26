@@ -99,81 +99,81 @@ void test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvali
 }
 
 /*****************************************
-*         LOOKUP_ARG_MAP TESTS           *
+*         lookup_token TESTS           *
 *****************************************/
 
-void test_lookup_arg_map_TablePortMapTable_TableSize1_TokenA_ReturnsPortA(void)
+void test_lookup_token_MapPortMap_MapSize1_TokenA_ReturnsPortA(void)
 {
     const char* token = "A";
-    size_t table_size = sizeof(parser_port_name_map) / sizeof(token_map_t);
-    int8_t actual = lookup_arg_map(parser_port_name_map, table_size, token);
+    size_t map_size = sizeof(parser_port_name_map) / sizeof(token_map_t);
+    int8_t actual = lookup_token(parser_port_name_map, map_size, token);
     TEST_ASSERT_EQUAL(PORT_A, actual);
 }
 
-void test_lookup_arg_map_TablePortMapTable_TableSize1_TokenZ_ReturnsPortNone(void)
+void test_lookup_token_MapPortMap_MapSize1_TokenZ_ReturnsPortNone(void)
 {
     const char* token = "Z";
-    size_t table_size = sizeof(parser_port_name_map) / sizeof(token_map_t);
-    int8_t actual = lookup_arg_map(parser_port_name_map, table_size, token);
+    size_t map_size = sizeof(parser_port_name_map) / sizeof(token_map_t);
+    int8_t actual = lookup_token(parser_port_name_map, map_size, token);
     TEST_ASSERT_EQUAL(PORT_NONE, actual);
 }
 
-void test_lookup_arg_map_TableStateMapTable_TableSize2_TokenHIGH_ReturnsStateHigh(void)
+void test_lookup_token_MapStateMap_MapSize2_TokenHIGH_ReturnsStateHigh(void)
 {
     const char* token = "high";
-    size_t table_size = sizeof(parser_state_map) / sizeof(token_map_t);
-    int8_t actual = lookup_arg_map(parser_state_map, table_size, token);
+    size_t map_size = sizeof(parser_state_map) / sizeof(token_map_t);
+    int8_t actual = lookup_token(parser_state_map, map_size, token);
     TEST_ASSERT_EQUAL(STATE_HIGH, actual);
 }
 
-void test_lookup_arg_map_TableStateMapTable_TableSize2_TokenLOW_ReturnsStateLow(void)
+void test_lookup_token_MapStateMap_MapSize2_TokenLOW_ReturnsStateLow(void)
 {
     const char* token = "low";
-    size_t table_size = sizeof(parser_state_map) / sizeof(token_map_t);
-    int8_t actual = lookup_arg_map(parser_state_map, table_size, token);
+    size_t map_size = sizeof(parser_state_map) / sizeof(token_map_t);
+    int8_t actual = lookup_token(parser_state_map, map_size, token);
     TEST_ASSERT_EQUAL(STATE_LOW, actual);
 }
 
-void test_lookup_arg_map_TableStateMapTable_TableSize2_TokenDEAD_ReturnsStateNone(void)
+void test_lookup_token_MapStateMap_MapSize2_TokenDEAD_ReturnsStateNone(void)
 {
     const char* token = "dead";
-    size_t table_size = sizeof(parser_state_map) / sizeof(token_map_t);
-    int8_t actual = lookup_arg_map(parser_state_map, table_size, token);
+    size_t map_size = sizeof(parser_state_map) / sizeof(token_map_t);
+    int8_t actual = lookup_token(parser_state_map, map_size, token);
     TEST_ASSERT_EQUAL(STATE_NONE, actual);
 }
 
-void test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenGPIO_ReturnsCommandGpio(void)
+void test_lookup_token_MapCommandMap_MapSize1_TokenGPIO_ReturnsCommandGpio(void)
 {
     const char* token = "gpio";
-    size_t table_size = sizeof(parser_command_name_map) / sizeof(token_map_t);
-    int8_t actual = lookup_arg_map(parser_command_name_map, table_size, token);
+    size_t map_size = sizeof(parser_command_name_map) / sizeof(token_map_t);
+    int8_t actual = lookup_token(parser_command_name_map, map_size, token);
     TEST_ASSERT_EQUAL(COMMAND_GPIO, actual);
 }
 
-void test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenDEADBEEF_ReturnsCommandNone(void)
+void test_lookup_token_MapCommandMap_MapSize1_TokenDEADBEEF_ReturnsCommandNone(void)
 {
     const char* token = "deadbeef";
-    size_t table_size = sizeof(parser_command_name_map) / sizeof(token_map_t);
-    int8_t actual = lookup_arg_map(parser_command_name_map, table_size, token);
+    size_t map_size = sizeof(parser_command_name_map) / sizeof(token_map_t);
+    int8_t actual = lookup_token(parser_command_name_map, map_size, token);
     TEST_ASSERT_EQUAL(COMMNAD_NONE, actual);
 }
 
 
 /*****************************************
-*         LOOKUP_ARG_MAP TESTS           *
+*          LOOKUP_TOKEN TESTS            *
 *****************************************/
 
-void test_lookup_command_rule_TypeGpio_ReturnsCommandRuleGpio(void)
+void test_lookup_command_descriptor_TypeGpio_ReturnsCommandRuleGpio(void)
 {
     command_type_t type = COMMAND_GPIO;
-    const command_rule_t* rule = lookup_command_rule(type);
+    const command_descriptor_t* rule = lookup_command_descriptor(type);
     TEST_ASSERT_EQUAL(COMMAND_GPIO, rule->type);
 }
 
-void test_lookup_command_rule_TypeUnknown_ReturnsNull(void)
+void test_lookup_command_descriptor_TypeUnknown_ReturnsNull(void)
 {
     command_type_t type = (command_type_t) 64;
-    const command_rule_t* rule = lookup_command_rule(type);
+    const command_descriptor_t* rule = lookup_command_descriptor(type);
     TEST_ASSERT_NULL(rule);
 }
 
@@ -196,16 +196,16 @@ int main(void)
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsStateHigh);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateLow_ReturnsStateLow);
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateDead_ReturnsCommandErrorInvalidArgument);
-    // lookup_arg_map tests
-    RUN_TEST(test_lookup_arg_map_TablePortMapTable_TableSize1_TokenA_ReturnsPortA);
-    RUN_TEST(test_lookup_arg_map_TablePortMapTable_TableSize1_TokenZ_ReturnsPortNone);
-    RUN_TEST(test_lookup_arg_map_TableStateMapTable_TableSize2_TokenHIGH_ReturnsStateHigh);
-    RUN_TEST(test_lookup_arg_map_TableStateMapTable_TableSize2_TokenLOW_ReturnsStateLow);
-    RUN_TEST(test_lookup_arg_map_TableStateMapTable_TableSize2_TokenDEAD_ReturnsStateNone);
-    RUN_TEST(test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenGPIO_ReturnsCommandGpio);
-    RUN_TEST(test_lookup_arg_map_TableCommandMapTable_TableSize1_TokenDEADBEEF_ReturnsCommandNone);
-    // lookup_command_rule tests
-    RUN_TEST(test_lookup_command_rule_TypeGpio_ReturnsCommandRuleGpio);
-    RUN_TEST(test_lookup_command_rule_TypeUnknown_ReturnsNull);
+    // lookup_token tests
+    RUN_TEST(test_lookup_token_MapPortMap_MapSize1_TokenA_ReturnsPortA);
+    RUN_TEST(test_lookup_token_MapPortMap_MapSize1_TokenZ_ReturnsPortNone);
+    RUN_TEST(test_lookup_token_MapStateMap_MapSize2_TokenHIGH_ReturnsStateHigh);
+    RUN_TEST(test_lookup_token_MapStateMap_MapSize2_TokenLOW_ReturnsStateLow);
+    RUN_TEST(test_lookup_token_MapStateMap_MapSize2_TokenDEAD_ReturnsStateNone);
+    RUN_TEST(test_lookup_token_MapCommandMap_MapSize1_TokenGPIO_ReturnsCommandGpio);
+    RUN_TEST(test_lookup_token_MapCommandMap_MapSize1_TokenDEADBEEF_ReturnsCommandNone);
+    // lookup_command_descriptor tests
+    RUN_TEST(test_lookup_command_descriptor_TypeGpio_ReturnsCommandRuleGpio);
+    RUN_TEST(test_lookup_command_descriptor_TypeUnknown_ReturnsNull);
     return UNITY_END();
 }

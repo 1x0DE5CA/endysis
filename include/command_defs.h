@@ -9,7 +9,7 @@
 typedef enum {
     COMMNAD_NONE,
     // Errors
-    COMMAND_INTERNAL_ERROR,
+    COMMAND_ERROR_INTERNAL_ERROR,
     COMMAND_ERROR_COMMAND_NOT_FOUND,
     COMMAND_ERROR_TOO_FEW_ARGUMENTS,
     COMMAND_ERROR_TOO_MANY_ARGUMENTS,
@@ -26,13 +26,13 @@ typedef enum {
 
 typedef enum {
     PIN_NONE,
-    // Ports
+    // Pins
     PIN_1,
 } pin_number_t;
 
 typedef enum {
     STATE_NONE,
-    // Ports
+    // States
     STATE_HIGH,
     STATE_LOW
 } state_t;
@@ -56,4 +56,4 @@ typedef struct {
     command_type_t type;
     uint8_t num_args;
     command_args_parse_handler_t args_parse_handler;
-} command_rule_t;
+} command_descriptor_t;
