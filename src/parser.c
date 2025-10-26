@@ -47,13 +47,17 @@ void parse_command_gpio_args(command_t* command, const char* command_tokens[])
 
 command_t parse_input(const char* input_string)
 {
-    command_t             command      = {0};
+    command_t                   command            = {0};
     const command_descriptor_t* command_descriptor = NULL;
-    int                   num_tokens   = 0;
-    char                  command_str[MAX_COMMAND_LENGTH];
-    strcpy(command_str, input_string);
-    const char*           command_tokens[MAX_COMMAND_ARGS];
-    char*                 token = strtok(command_str, " ");
+    int                         num_tokens         = 0;
+    const char*                 command_tokens[MAX_COMMAND_ARGS];
+    char                        command_str[MAX_COMMAND_LENGTH];
+    if (strlen(input_string) > MAX_COMMAND_LENGTH)
+        return (command_t) {.type = COMMAND_ERROR_TOO_LONG};
+    strncpy(command_str, input_string, MAX_COMMAND_LENGTH);
+    // Ensure that the string is null-terminated
+    command_str[MAX_COMMAND_LENGTH - 1] = '\0';
+    char* token = strtok(command_str, " ");
     while (token) {
         if (!command.type) {
             command.type = (command_type_t) lookup_token(

@@ -38,6 +38,15 @@ void test_parse_input_CommandGPIO_PortA_PortB_Pin1_Pin2_StateHigh_ReturnsCommand
     TEST_ASSERT_EQUAL(COMMAND_ERROR_TOO_MANY_ARGUMENTS, actual.type);
 }
 
+void test_parse_input_VeryLongInputString_ReturnsCommandErrorTooLong(void)
+{
+    const char* input_string =
+        "VeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVe"
+        "ryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryLongInputString";
+    command_t actual = parse_input(input_string);
+    TEST_ASSERT_EQUAL(COMMAND_ERROR_TOO_LONG, actual.type);
+}
+
 /*****************************************
 *     PARSE_COMMAND_GPIO_ARGS TESTS      *
 *****************************************/
@@ -188,6 +197,7 @@ int main(void)
     RUN_TEST(test_parse_input_CommandGPIO_PortA_Pin1_StateHigh_ReturnsCommandTypeGPIO);
     RUN_TEST(test_parse_input_CommandGPIO_ReturnsCommandTypeErrorTooFewArguments);
     RUN_TEST(test_parse_input_CommandGPIO_PortA_PortB_Pin1_Pin2_StateHigh_ReturnsCommandTypeErrorTooManyArguments);
+    RUN_TEST(test_parse_input_VeryLongInputString_ReturnsCommandErrorTooLong);
     // parse_command_gpio_args
     RUN_TEST(test_parse_command_gpio_args_PortA_Pin1_StateHigh_ReturnsPortA);
     RUN_TEST(test_parse_command_gpio_args_PortQ_Pin1_StateHigh_ReturnsCommandTypeErrorInvalidArgument);
