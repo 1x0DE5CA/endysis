@@ -1,0 +1,10 @@
+:project_root: .
+:paths:
+  :mocks: test/mocks
+  :includes:
+    - hal
+:cmock:
+  :mock_prefix: mock_
+:plugins:
+  :ignore:
+    - Functions
