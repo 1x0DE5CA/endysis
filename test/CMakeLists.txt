@@ -27,6 +27,10 @@ target_link_libraries(mock_hal PUBLIC
 add_executable(test_parser test_parser.c)
 add_executable(test_executor test_executor.c)
 
+target_include_directories(test_executor PUBLIC
+    "${CMAKE_CURRENT_BINARY_DIR}/mocks"
+)
+
 target_link_libraries(test_parser PRIVATE
     endysis
     Unity

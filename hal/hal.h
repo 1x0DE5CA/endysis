@@ -1,3 +1,5 @@
+#pragma once
+
 #include "command_defs.h"
 
 void hal_init(void);
