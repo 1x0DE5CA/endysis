@@ -3,3 +3,6 @@ build/**
 
 # Exclude CMake cache directory
 .cache/**
+
+# Exclude vscode settings directory
+.vscode/**
